@@ -20,8 +20,8 @@ describe('JobCard', () => {
     expect(screen.getByText('Acme')).toBeInTheDocument();
     expect(screen.getByText('2022 — Present')).toBeInTheDocument();
     expect(screen.getByText('Remote · FinTech')).toBeInTheDocument();
-    // Only list on the card is the tech chips.
-    expect(container.querySelectorAll('ul')).toHaveLength(1);
+    expect(screen.queryByText('Java')).not.toBeInTheDocument();
+    expect(container.querySelectorAll('ul')).toHaveLength(0);
   });
 
   it('renders the optional summary only when provided', () => {

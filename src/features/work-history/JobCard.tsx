@@ -1,4 +1,4 @@
-import { Card, ChipList } from '@/components/ui';
+import { Card } from '@/components/ui';
 import type { Job } from '@/types/content';
 
 export function JobCard({ job }: { job: Job }) {
@@ -17,11 +17,6 @@ export function JobCard({ job }: { job: Job }) {
       <div>
         <h3 className="text-[17px] font-semibold">{job.role}</h3>
         {job.summary && <p className="mt-2 text-[15px] text-muted">{job.summary}</p>}
-        {job.tech.length > 0 && (
-          <div className="mt-3.5">
-            <ChipList items={job.tech} />
-          </div>
-        )}
       </div>
     </Card>
   );
