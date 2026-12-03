@@ -27,9 +27,9 @@ export function Summary() {
           <p className="mb-4 text-lg font-medium md:text-xl">{summary.headline}</p>
           <p className="text-[17px] text-muted">{summary.bio}</p>
           <div className="my-8 flex flex-wrap gap-3.5 md:mb-10">
-            {isSectionVisible('projects') ? (
-              <a href="#projects" className={buttonVariants.primary}>
-                View Projects →
+            {isSectionVisible('certifications') ? (
+              <a href="#certifications" className={buttonVariants.primary}>
+                View Certifications →
               </a>
             ) : (
               <a href="#experience" className={buttonVariants.primary}>

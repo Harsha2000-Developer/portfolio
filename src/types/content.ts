@@ -50,9 +50,11 @@ export interface Project {
 export interface Certification {
   name: string;
   issuer: string;
-  year: string;
+  issued: string;
+  credentialId?: string;
   badge: string; // short text inside the badge
   color: string;
+  skills?: string[];
   verifyUrl?: string;
 }
 

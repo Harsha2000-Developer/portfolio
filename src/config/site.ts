@@ -1,4 +1,4 @@
-import { certifications, projects } from '@/data';
+import { certifications } from '@/data';
 
 /**
  * App-level configuration that is not content: URLs, navigation, build-time env.
@@ -23,13 +23,13 @@ const allNavSections = [
 
 export type SectionId = (typeof allNavSections)[number]['id'];
 
-/** Sections with no content are left out of the page and the navigation. */
-const emptySections: Partial<Record<SectionId, boolean>> = {
-  projects: projects.length === 0,
+/** Hidden sections are left out of the page and navigation. */
+const hiddenSections: Partial<Record<SectionId, boolean>> = {
+  projects: true,
   certifications: certifications.length === 0,
 };
 
-export const isSectionVisible = (id: SectionId) => !emptySections[id];
+export const isSectionVisible = (id: SectionId) => !hiddenSections[id];
 
 export const navSections = allNavSections.filter(({ id }) => isSectionVisible(id));
 
