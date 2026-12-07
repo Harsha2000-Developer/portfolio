@@ -31,7 +31,6 @@ export interface Job {
   start: string;
   end: string; // use "Present" for the current role
   summary?: string; // optional short summary, hidden when omitted
-  tech: string[];
 }
 
 export type ProjectCategory = 'Backend' | 'Full-stack' | 'Cloud' | 'Open source';

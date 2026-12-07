@@ -18,19 +18,17 @@ export function Certifications() {
               aria-hidden="true"
               className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#0d111d] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]"
             >
-              <span className="flex h-9 items-end text-[25px] font-extrabold leading-none">
+              <span className="flex h-9 items-end text-[25px] leading-none font-extrabold">
                 <span>H</span>
                 <span className="mb-[1px] h-7 w-3 bg-[#19c37d]" />
               </span>
             </div>
 
             <div className="min-w-0 flex-1 pr-10">
-              <h3 className="mb-1 text-[20px] font-bold leading-tight">{c.name}</h3>
+              <h3 className="mb-1 text-[20px] leading-tight font-bold">{c.name}</h3>
               <p className="text-[16px] font-medium text-fg/85">{c.issuer}</p>
               <p className="mt-1 text-[15px] text-muted">Issued {c.issued}</p>
-              {c.credentialId && (
-                <p className="mt-1 text-[15px] text-muted">Credential ID {c.credentialId}</p>
-              )}
+              {c.credentialId && <p className="mt-1 text-[15px] text-muted">Credential ID {c.credentialId}</p>}
               {c.verifyUrl && (
                 <a
                   {...linkProps(c.verifyUrl)}

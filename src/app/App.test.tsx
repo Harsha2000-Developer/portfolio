@@ -13,7 +13,7 @@ describe('App', () => {
         expect(container.querySelector(`#${id}`), `section #${id}`).not.toBeNull();
       });
     });
-    expect(container.querySelector('#projects')).toBeNull();
+    expect(container.querySelector('#projects')).not.toBeNull();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 

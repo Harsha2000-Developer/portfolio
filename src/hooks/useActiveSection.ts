@@ -13,11 +13,29 @@ export function useActiveSection(ids: readonly string[]): string {
       },
       { rootMargin: '-40% 0px -55% 0px' },
     );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+
+    // Most sections are lazy-loaded, so they may not exist yet on mount: observe each one as it appears.
+    const observed = new Set<string>();
+    const observeAvailable = () => {
+      ids.forEach((id) => {
+        if (observed.has(id)) return;
+        const el = document.getElementById(id);
+        if (el) {
+          observer.observe(el);
+          observed.add(id);
+        }
+      });
+      if (observed.size === ids.length) mutations?.disconnect();
+    };
+
+    const mutations = typeof MutationObserver === 'undefined' ? undefined : new MutationObserver(observeAvailable);
+    mutations?.observe(document.body, { childList: true, subtree: true });
+    observeAvailable();
+
+    return () => {
+      mutations?.disconnect();
+      observer.disconnect();
+    };
   }, [ids]);
 
   return active;

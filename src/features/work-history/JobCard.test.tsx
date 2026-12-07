@@ -10,16 +10,16 @@ const job: Job = {
   domain: 'FinTech',
   start: '2022',
   end: 'Present',
-  tech: ['Java'],
 };
 
 describe('JobCard', () => {
   it('shows the role details without bullet lists', () => {
     const { container } = render(<JobCard job={job} />);
-    expect(screen.getByRole('heading', { name: 'Staff Engineer' })).toBeInTheDocument();
-    expect(screen.getByText('Acme')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Acme' })).toBeInTheDocument();
+    expect(screen.getByText('Staff Engineer')).toBeInTheDocument();
     expect(screen.getByText('2022 — Present')).toBeInTheDocument();
-    expect(screen.getByText('Remote · FinTech')).toBeInTheDocument();
+    expect(screen.getByText('Remote')).toBeInTheDocument();
+    expect(screen.getByText('FinTech')).toBeInTheDocument();
     expect(screen.queryByText('Java')).not.toBeInTheDocument();
     expect(container.querySelectorAll('ul')).toHaveLength(0);
   });

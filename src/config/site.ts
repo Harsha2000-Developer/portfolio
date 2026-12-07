@@ -25,7 +25,6 @@ export type SectionId = (typeof allNavSections)[number]['id'];
 
 /** Hidden sections are left out of the page and navigation. */
 const hiddenSections: Partial<Record<SectionId, boolean>> = {
-  projects: true,
   certifications: certifications.length === 0,
 };
 

@@ -1,6 +1,6 @@
 import type { Job } from '@/types/content';
 
-// Newest first. `summary` is optional — left out so each role shows only its skills.
+// Newest first.
 export const workHistory: Job[] = [
   {
     role: 'Software Developer',
@@ -9,7 +9,6 @@ export const workHistory: Job[] = [
     domain: 'Banking',
     start: 'Mar 2026',
     end: 'Present',
-    tech: ['Java', 'Spring Boot', 'AWS Lambda', 'SQS / SNS', 'S3', 'API Gateway', 'Kafka', 'Bedrock'],
   },
   {
     role: 'Software Developer',
@@ -18,7 +17,6 @@ export const workHistory: Job[] = [
     domain: 'Healthcare',
     start: 'Jun 2025',
     end: 'Mar 2026',
-    tech: ['Node.js', 'TypeScript', 'AWS ECS', 'AWS Lambda', 'API Gateway', 'RDS PostgreSQL', 'Kafka'],
   },
   {
     role: 'Software Engineer',
@@ -27,6 +25,5 @@ export const workHistory: Job[] = [
     domain: 'Trade compliance',
     start: 'Aug 2021',
     end: 'Jul 2023',
-    tech: ['Node.js', 'Express.js', 'TypeScript', 'AWS EKS', 'AWS CDK', 'Terraform', 'React'],
   },
 ];
