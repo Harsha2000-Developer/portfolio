@@ -67,7 +67,6 @@ export interface ContactChannel {
 export interface ContactData {
   heading: string;
   message: string;
-  email: string; // the contact form opens a pre-filled email to this address
   channels: ContactChannel[];
 }
 

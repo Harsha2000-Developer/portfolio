@@ -4,7 +4,6 @@ export const contact: ContactData = {
   heading: "Let's build something great",
   message:
     'Hiring for an AWS or backend role, or modernizing a legacy system onto AWS? Send me a note. I reply within a day.',
-  email: 'harsha.g.techdeveloper@gmail.com',
   channels: [
     {
       type: 'email',

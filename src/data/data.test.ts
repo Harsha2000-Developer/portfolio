@@ -43,8 +43,9 @@ describe('content data', () => {
     certifications.forEach((c) => c.verifyUrl && expect(isUrlOrAnchor(c.verifyUrl)).toBe(true));
   });
 
-  it('contact email and channels are valid', () => {
-    expect(contact.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  it('contact channels are valid', () => {
+    const email = contact.channels.find((channel) => channel.type === 'email');
+    expect(email?.value).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     contact.channels.forEach((ch) => ch.url && expect(isUrlOrAnchor(ch.url)).toBe(true));
   });
 });

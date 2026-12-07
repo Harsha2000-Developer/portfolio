@@ -113,6 +113,6 @@ Then run `npm run build && npm run preview` and check the browser console for CS
 
 Set the repository variable `SITE_URL` to your domain. Dependabot opens weekly dependency update PRs.
 
-## Contact form
+## Contact
 
-There is no backend. Submitting the form opens the visitor's email app with the message filled in, addressed to `contact.email`. To receive messages directly, point the form at a service such as Formspree, or at your own API, and add its domain to `connect-src` and `form-action` in the CSP.
+Use the email link in the contact section to open a message in your default email app.

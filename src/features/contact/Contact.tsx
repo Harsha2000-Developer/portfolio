@@ -3,7 +3,6 @@ import { IconBox, Section } from '@/components/ui';
 import { contact } from '@/data';
 import { linkProps } from '@/lib/links';
 import type { ContactChannel } from '@/types/content';
-import { ContactForm } from './ContactForm';
 
 const icons: Record<ContactChannel['type'], string> = {
   email: '✉',
@@ -38,18 +37,15 @@ function ChannelItem({ channel }: { channel: ContactChannel }) {
 export function Contact() {
   return (
     <Section id="contact" index={sectionNumber('contact')} eyebrow="Contact" title={contact.heading}>
-      <div className="grid gap-10 lg:grid-cols-2">
-        <div>
-          <p className="max-w-xl text-muted">{contact.message}</p>
-          <ul className="mt-7 grid gap-3.5">
-            {contact.channels.map((channel) => (
-              <li key={channel.label}>
-                <ChannelItem channel={channel} />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <ContactForm to={contact.email} />
+      <div className="max-w-2xl">
+        <p className="max-w-xl text-muted">{contact.message}</p>
+        <ul className="mt-7 grid gap-3.5">
+          {contact.channels.map((channel) => (
+            <li key={channel.label}>
+              <ChannelItem channel={channel} />
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );
